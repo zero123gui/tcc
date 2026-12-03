@@ -49,3 +49,18 @@ id,inicio,cenario,alvo,lider_anterior,primary_anterior,novo_lider,novo_mandato,n
 48,2026-10-25T20:37:47.841,pg-stop,node-1,node-1,node-1,node-2,119,node-2,9.140,9.142,30.847,30.848,31.283,33.979,35.407,,,concluído,
 49,2026-10-26T15:34:58.100,pg-stop,node-2,node-2,node-2,node-1,108,node-1,7.966,7.967,29.347,29.347,29.348,31.592,33.612,,,concluído,
 50,2026-10-26T15:36:42.269,partition-on,node-1,node-1,node-1,node-2,109,node-2,48.646,20.426,20.563,20.563,20.564,22.300,21.684,40.383,54.931,concluído,ação partition-off em node-1 (+37.3s)
+51,2026-12-03T09:59:20.471,raft-stop,node-2,node-2,node-2,node-1,2,node-1,,,11.509,11.510,11.510,12.799,11.621,,,concluído,
+52,2026-12-03T10:00:37.799,pg-stop,node-1,node-1,node-1,node-2,3,node-2,4.470,4.470,16.626,16.626,16.627,18.126,19.159,,,concluído,
+53,2026-12-03T10:01:53.289,partition-on,node-2,node-2,node-2,node-1,4,node-1,20.755,8.812,13.732,13.733,13.733,15.231,13.878,16.553,25.390,concluído,ação partition-off em node-2 (+16.3s)
+54,2026-12-03T10:03:04.862,raft-stop,node-1,node-1,node-1,node-2,5,node-2,,,11.798,11.798,11.799,13.067,12.820,,,concluído,
+55,2026-12-03T10:04:19.480,pg-stop,node-2,node-2,node-2,node-1,6,node-1,3.698,3.698,16.790,16.790,16.790,18.288,20.148,,,concluído,
+56,2026-12-03T10:05:37.251,partition-on,node-1,node-1,node-1,node-2,7,node-2,21.018,9.268,12.795,12.795,12.796,14.072,13.537,17.787,26.018,concluído,ação partition-off em node-1 (+14.7s)
+57,2026-12-03T10:06:51.329,raft-stop,node-2,node-2,node-2,node-1,8,node-1,,,11.194,11.194,11.428,12.944,11.970,,,concluído,
+58,2026-12-03T10:08:07.271,pg-stop,node-1,node-1,node-1,node-2,9,node-2,4.498,4.498,17.139,17.408,17.408,18.908,20.953,,,concluído,
+59,2026-12-03T10:09:26.750,partition-on,node-2,node-2,node-2,node-1,10,node-1,22.678,7.929,13.519,13.519,13.520,14.707,13.675,18.617,27.429,concluído,ação partition-off em node-2 (+15.2s)
+60,2026-12-03T10:10:42.026,raft-stop,node-1,node-1,node-1,node-2,11,node-2,,,14.788,14.788,14.788,16.170,14.921,,,concluído,
+61,2026-12-03T10:12:01.317,pg-stop,node-2,node-2,node-2,node-1,12,node-1,4.612,4.612,12.640,12.640,12.641,14.202,14.591,,,concluído,
+62,2026-12-03T10:13:14.697,partition-on,node-1,node-1,node-1,node-2,13,node-2,,9.072,11.481,11.481,11.481,12.834,11.854,16.520,24.860,concluído,ação partition-off em node-1 (+14.2s)
+63,2026-12-03T10:14:28.606,raft-stop,node-2,node-2,node-2,node-1,14,node-1,,,19.235,19.235,19.235,20.664,19.469,,,concluído,
+64,2026-12-03T10:15:53.378,pg-stop,node-1,node-1,node-1,node-2,15,node-2,4.665,4.665,18.686,18.688,18.688,20.298,22.628,,,concluído,
+65,2026-12-03T10:17:12.360,partition-on,node-2,node-2,node-2,node-1,16,node-1,22.317,10.071,14.165,14.165,14.165,15.659,14.811,19.013,28.317,concluído,ação partition-off em node-2 (+16.7s)
