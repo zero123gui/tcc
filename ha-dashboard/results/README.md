@@ -12,7 +12,6 @@ vindos da consulta SQL têm a resolução do intervalo de polling.
 | `experimentos.csv` | Um experimento de failover por linha, gravado pelo painel |
 | `seguidor-isolado-com-correcao.csv` | Standby isolado por 60 s e reconectado, com pré-votação e check-quorum ligados (19/10) |
 | `seguidor-isolado-sem-correcao.csv` | O mesmo, com `pre-vote: false` e `check-quorum: false`. A coluna `sem_lider_s` foi preenchida a partir dos logs das VMs |
-| `roteiro-resultados-2026-10-25.md` | Ensaio do roteiro da apresentação prática, com tabelas e conclusões |
 | `roteiro-nos-secundarios.csv` | Ensaio de 25/10: agente do standby e do árbitro fora e de volta |
 | `roteiro-seguidor-isolado.csv` | Ensaio de 25/10: standby isolado por 60 s |
 | `validacao-item1-2026-10-16.csv` | Validação da pré-votação e do check-quorum (sem a senha do banco, então sem `primary_visible`) |

@@ -3,3 +3,12 @@ Artigos/
 
 # IDE IntelliJ (o projeto usa VS Code)
 .idea/
+
+# Roteiro da apresentação para a banca: fica só na máquina local.
+docs/*apresentacao*
+
+# Instruções locais do Claude Code
+CLAUDE.md
+
+# Resultados do ensaio da apresentação: ficam só na máquina local.
+ha-dashboard/results/roteiro-resultados-*.md

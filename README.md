@@ -46,7 +46,6 @@ terceira cópia dos dados.
 | [Arquitetura](docs/arquitetura.md) | Como o sistema funciona: componentes, eleição, failover, proteções, API e portas |
 | [Decisões de arquitetura](docs/decisoes-de-arquitetura.md) | Por que cada mecanismo existe e quais alternativas foram descartadas |
 | [Operação do laboratório](docs/laboratorio.md) | Ligar e desligar o cluster, snapshots, implantar uma nova versão, problemas comuns |
-| [Roteiro da apresentação prática](docs/roteiro-apresentacao-pratica.md) | Demonstração para a banca, passo a passo |
 
 ## Início rápido
 
