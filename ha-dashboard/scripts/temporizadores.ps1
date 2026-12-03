@@ -1,6 +1,7 @@
 # Troca os temporizadores do Raft e do health check nas 3 VMs e reinicia os agentes.
 #
 #   .\temporizadores.ps1 -Perfil metade                  # todos os tempos pela metade
+#   .\temporizadores.ps1 -Perfil quarto                  # todos os tempos a um quarto
 #   .\temporizadores.ps1 -Perfil padrao                  # volta aos valores da monografia
 #   .\temporizadores.ps1 -Perfil metade -ZerarMandatos   # também apaga o log e o mandato do Raft
 #
@@ -9,7 +10,7 @@
 # Parar e subir os agentes usa a regra sem senha (sudo -n systemctl).
 
 param(
-    [Parameter(Mandatory)] [ValidateSet("metade", "padrao")] [string] $Perfil,
+    [Parameter(Mandatory)] [ValidateSet("quarto", "metade", "padrao")] [string] $Perfil,
     [switch] $ZerarMandatos
 )
 
@@ -25,6 +26,10 @@ $perfis = @{
     metade = [ordered]@{
         "heartbeat-interval-ms" = 2500; "election-timeout-min-ms" = 7500; "election-timeout-max-ms" = 15000
         "rpc-timeout-ms" = 1500; "health-check-interval-ms" = 1500
+    }
+    quarto = [ordered]@{
+        "heartbeat-interval-ms" = 1250; "election-timeout-min-ms" = 3750; "election-timeout-max-ms" = 7500
+        "rpc-timeout-ms" = 750; "health-check-interval-ms" = 750
     }
 }
 $valores = $perfis[$Perfil]
