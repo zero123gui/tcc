@@ -1,4 +1,4 @@
-# Cenário "repouso": deixa o cluster sem nenhuma falha provocada por $Minutes minutos e conta
+﻿# Cenário "repouso": deixa o cluster sem nenhuma falha provocada por $Minutes minutos e conta
 # os falsos alarmes, isto é, tudo que mostra que um heartbeat chegou tarde demais:
 #  - pré-votações e eleições iniciadas por um seguidor (o temporizador de eleição disparou);
 #  - renúncias do líder por check-quorum (o líder ficou sem resposta da maioria);

@@ -3,7 +3,8 @@
 #   arbitro-agente : para o agente do árbitro por $DownSecs e religa
 # Em cada repetição mede, até $ObserveSecs depois de religar, se o líder ou o mandato
 # mudaram e quantas eleições começaram. O resultado esperado é: nenhuma mudança.
-param([int]$Reps = 3, [int]$DownSecs = 60, [int]$ObserveSecs = 60, [string]$Csv = "")
+# Use -Cenarios arbitro-agente (ou standby-agente) para rodar um cenário só.
+param([int]$Reps = 3, [int]$DownSecs = 60, [int]$ObserveSecs = 60, [string]$Csv = "", [string[]]$Cenarios = @("standby-agente", "arbitro-agente"))
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $ErrorActionPreference = "Continue"
 $api = "http://127.0.0.1:8000"
@@ -43,7 +44,7 @@ function WaitStable($holdSecs, $maxSecs) {
 }
 
 $rows = @()
-foreach ($sc in "standby-agente", "arbitro-agente") {
+foreach ($sc in $Cenarios) {
   for ($rep = 1; $rep -le $Reps; $rep++) {
     $j = WaitStable 45 300
     if (-not $j) { Log "ABORTANDO: cluster nao ficou estavel"; exit 1 }

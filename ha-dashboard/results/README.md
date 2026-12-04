@@ -17,6 +17,9 @@ vindos da consulta SQL têm a resolução do intervalo de polling.
 | `nos-secundarios-temporizadores-metade.csv` | Agente do standby e do árbitro fora por 60 s e de volta, temporizadores pela metade (03/12) |
 | `repouso-temporizadores-metade.csv` | Cluster sem falhas por 45 min, temporizadores pela metade: pré-votações, eleições e renúncias por nó (03/12) |
 | `seguidor-isolado-temporizadores-quarto-90s.csv` | Standby isolado por 60 s, temporizadores a um quarto, observação de 90 s após reconectar (03/12) |
+| `nos-secundarios-temporizadores-quarto.csv` | Agente do standby e do árbitro fora por 60 s e de volta, temporizadores a um quarto (04/12). Ver a seção do perfil "quarto" |
+| `nos-secundarios-temporizadores-quarto-arbitro-repeticao.csv` | Só o cenário do árbitro, repetido 3 vezes depois do repouso (04/12) |
+| `repouso-temporizadores-quarto.csv` | Cluster sem falhas por 45 min, temporizadores a um quarto (04/12). Contagens do journal refeitas à mão, ver abaixo |
 | `roteiro-nos-secundarios.csv` | Ensaio de 25/10: agente do standby e do árbitro fora e de volta |
 | `roteiro-seguidor-isolado.csv` | Ensaio de 25/10: standby isolado por 60 s |
 | `validacao-item1-2026-10-16.csv` | Validação da pré-votação e do check-quorum (sem a senha do banco, então sem `primary_visible`) |
@@ -42,11 +45,32 @@ Temporizadores: o padrão é heartbeat 5 s, eleição 15–30 s, rpc 3 s e healt
 "metade" usa 2,5 s, 7,5–15 s, 1,5 s e 1,5 s, e o "quarto" usa 1,25 s, 3,75–7,5 s, 0,75 s e
 0,75 s, aplicados com `scripts/temporizadores.ps1`.
 
-No perfil "quarto" faltam o teste dos nós secundários e o de repouso, que já foram feitos no
-"metade".
-
 No cenário `partition-on`, o marco `pg_unhealthy` é a parada do PostgreSQL feita pelo
 próprio self-healing do nó antigo, e não a falha. Ele deve ser ignorado.
+
+## Perfil "quarto": nós secundários e repouso (04/12)
+
+Com as proteções ligadas, o node-2 como líder e PRIMARY.
+
+| Teste | Resultado |
+|---|---|
+| Agente do standby fora por 60 s | 3 de 3 sem mudança |
+| Agente do árbitro fora por 60 s | 2 de 3 sem mudança na 1ª rodada; 3 de 3 na repetição |
+| Repouso de 45 min | 1 falso alarme: renúncia e reeleição do mesmo líder (mandato 18 → 19) |
+
+Nos dois falsos alarmes (árbitro, repetição 2, às 13:24:44 UTC, e repouso, às 14:11:30 UTC), as
+VMs ficaram de 4 a 6 s sem trocar mensagens. As chamadas gRPC venceram juntas
+(`DEADLINE_EXCEEDED`), e o journal gravou as linhas com até 3 s de atraso em relação ao relógio
+do agente, o que indica uma pausa do host (pouca RAM, Hyper-V ativo), e não uma falha do agente.
+Como a pausa passou da janela de check-quorum do perfil (3,75 s), o líder renunciou e foi
+reeleito em 7 a 9 s, sem tocar no PostgreSQL: o PRIMARY não mudou. Com as janelas do "metade"
+(7,5 s) e do padrão (15 s), uma pausa desse tamanho não derruba o líder. No "metade" não houve
+nenhum caso (6 de 6 nos nós secundários e repouso sem eventos).
+
+O `medicoes-repouso.ps1` estava em UTF-8 sem BOM, e o PowerShell 5.1 lia os padrões acentuados
+errado: pré-votações, eleições e renúncias sempre davam zero. O arquivo foi gravado com BOM em
+04/12, e as contagens do `repouso-temporizadores-quarto.csv` foram refeitas a partir do journal.
+O repouso do "metade" continua válido: o agente não registrou nenhuma linha durante a janela.
 
 ## Scripts de medição
 
@@ -56,10 +80,13 @@ Em `ha-dashboard/scripts/`. Todos usam a API do painel, que precisa estar no ar 
 |---|---|
 | `medicoes-failover.ps1` | raft-stop, pg-stop e partition-on no líder; restaura o nó e espera o self-healing |
 | `medicoes-seguidor-isolado.ps1` | Isola o standby e mede se o líder é derrubado ao reconectar |
-| `medicoes-nos-secundarios.ps1` | Para o agente do standby e do árbitro e confere que nada muda no cluster |
+| `medicoes-nos-secundarios.ps1` | Para o agente do standby e do árbitro e confere que nada muda no cluster. `-Cenarios arbitro-agente` roda só um cenário |
 | `medicoes-repouso.ps1` | Deixa o cluster sem falhas e conta os falsos alarmes (pré-votações, eleições, renúncias, trocas de líder). O esperado é zero |
 | `temporizadores.ps1` | Aplica um perfil de temporizadores (`padrao`, `metade`, `quarto`) nas 3 VMs e reinicia os agentes. Pede o sudo com senha |
 | `resumo_experimentos.py` | Média, desvio, mínimo e máximo de cada marco, por cenário |
+
+Os caminhos abaixo são relativos à pasta `ha-dashboard`: rode de dentro dela (o `run.ps1`
+funciona de qualquer pasta).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\medicoes-failover.ps1 -Reps 5
