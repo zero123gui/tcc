@@ -11,7 +11,7 @@ executa os cenários de falha.
 
 ```
           ┌──────────────── gRPC :9090 (Raft) ─────────────────┐
-          │                                                     │
+          │                                                    │
  ┌────────▼────────┐        ┌─────────────────┐        ┌───────┴─────────┐
  │ node-1          │◄──────►│ node-2          │◄──────►│ node-3          │
  │ raft-ha-manager │        │ raft-ha-manager │        │ raft-ha-manager │
@@ -25,8 +25,7 @@ executa os cenários de falha.
 ```
 
 Dois nós têm PostgreSQL (primary e standby, com *streaming replication*). O terceiro é um
-**árbitro**: vota nas eleições, mas não tem banco. Assim a maioria (2 de 3) existe sem uma
-terceira cópia dos dados.
+**árbitro**: vota nas eleições, mas não tem banco.
 
 ## Estrutura do repositório
 
@@ -37,7 +36,6 @@ terceira cópia dos dados.
 | [`ha-dashboard/`](ha-dashboard/README.md) | Painel web (Python/FastAPI) para observar e operar o cluster |
 | [`ha-dashboard/results/`](ha-dashboard/results/README.md) | Dados dos experimentos de failover (CSV) |
 | [`docs/`](docs/) | Documentação técnica |
-| `Artigos/` | PDFs de referência (só na máquina local, fora do Git) |
 
 ## Documentação
 
@@ -46,7 +44,6 @@ terceira cópia dos dados.
 | [Arquitetura](docs/arquitetura.md) | Como o sistema funciona: componentes, eleição, failover, proteções, API e portas |
 | [Decisões de arquitetura](docs/decisoes-de-arquitetura.md) | Por que cada mecanismo existe e quais alternativas foram descartadas |
 | [Operação do laboratório](docs/laboratorio.md) | Ligar e desligar o cluster, snapshots, implantar uma nova versão, problemas comuns |
-| [Roteiro da apresentação prática](docs/roteiro-apresentacao-pratica.md) | Demonstração para a banca, passo a passo |
 
 ## Início rápido
 

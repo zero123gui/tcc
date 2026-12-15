@@ -11,7 +11,7 @@ Como usar o cluster de 3 VMs do dia a dia. Para montar as VMs do zero, veja
 | `vm-node-2` | 192.168.56.102 | sim | 1 vCPU, 1280 MB |
 | `vm-node-3` | 192.168.56.103 | não (árbitro) | 1 vCPU, 768 MB |
 
-- Acesso: `ssh ubuntu@192.168.56.10N`, com a chave `~/.ssh/id_ed25519` do Windows.
+- Acesso: `ssh ubuntu@19v2.168.56.10N`, com a chave `~/.ssh/id_ed25519` do Windows.
 - O agente e o PostgreSQL sobem sozinhos no boot.
 - As VMs `antiga-node-*` são de uma instalação anterior e usam os **mesmos IPs**: mantenha-as
   desligadas.

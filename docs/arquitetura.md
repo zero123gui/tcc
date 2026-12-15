@@ -14,10 +14,10 @@ e partições de rede); o agente faz o PostgreSQL seguir essa decisão:
   o refaz como standby do líder (*self-healing*).
 
 ```
-                 ┌──────────────────────────── node-N ─────────────────────────────┐
-                 │                                                                  │
- outros nós ◄──► │ RaftGrpcServer ──► RaftServiceImpl ──► RaftNode ◄── ElectionTimer│
-   (gRPC)        │ RaftGrpcClient ◄────────────────────────┘  │  │                   │
+                 ┌──────────────────────────── node-N ────────────────────────────────┐
+                 │                                                                    │
+ outros nós ◄──► │ RaftGrpcServer ──► RaftServiceImpl ──► RaftNode ◄── ElectionTimer  │
+   (gRPC)        │ RaftGrpcClient ◄────────────────────────┘  │  │                    │
                  │                                             │  └──► RaftLog (disco)│
  ha-dashboard ─► │ ClusterManagementServiceImpl ───────────────┘                      │
    (gRPC)        │                                             │                      │
@@ -25,8 +25,8 @@ e partições de rede); o agente faz o PostgreSQL seguir essa decisão:
                  │            FailoverExecutor ◄───────────────┘                      │
                  │                  │  pg_promote, systemctl, recovery-standby.sh     │
                  │                  ▼                                                 │
-                 │            PostgreSQL 16 local (não existe no árbitro)            │
-                 └──────────────────────────────────────────────────────────────────┘
+                 │            PostgreSQL 16 local (não existe no árbitro)             │
+                 └────────────────────────────────────────────────────────────────────┘
 ```
 
 ## 2. Componentes
