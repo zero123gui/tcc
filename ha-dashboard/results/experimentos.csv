@@ -79,3 +79,5 @@ id,inicio,cenario,alvo,lider_anterior,primary_anterior,novo_lider,novo_mandato,n
 78,2026-12-03T14:35:54.292,raft-stop,node-1,node-1,node-1,node-2,14,node-2,,,9.418,9.419,9.419,10.944,10.091,,,concluído,
 79,2026-12-03T14:37:06.705,pg-stop,node-2,node-2,node-2,node-1,15,node-1,2.255,2.256,7.892,7.892,7.893,9.220,10.636,,,concluído,
 80,2026-12-03T14:38:17.618,partition-on,node-1,node-1,node-1,node-2,16,node-2,15.560,4.809,7.593,7.593,7.594,11.330,10.371,13.609,24.060,concluído,ação partition-off em node-1 (+13.0s)
+81,2026-12-21T08:55:14.538,pg-stop,node-2,node-2,node-2,node-1,21,node-1,2.507,2.507,8.247,8.248,8.248,10.247,10.829,,,concluído,
+82,2026-12-21T09:16:12.510,pg-stop,node-1,node-1,node-1,node-2,23,node-2,5.030,5.030,13.204,13.536,13.537,15.034,16.682,,,concluído,

@@ -42,6 +42,25 @@ ssh ubuntu@192.168.56.101 "sudo -n /usr/local/sbin/ha-partition status"
 
 O esperado é `connected` nos 3 nós.
 
+Se as VMs foram fechadas com o estado salvo (`VMState="saved"`), o `startvm` retoma a execução de
+onde parou, sem boot. O relógio pode levar até cerca de 35 min para se corrigir, e os logs saem com a
+data antiga. Para corrigir na hora, reinicie o `systemd-timesyncd` com a senha do `ubuntu`. Prefira
+desligar pelo botão ACPI, como abaixo.
+
+### Atualizações automáticas
+
+As atualizações automáticas do Ubuntu foram desligadas nas 3 VMs em 21/12. Se o pacote do Java for
+trocado com o agente em execução, o agente continua votando e promovendo o banco, mas não consegue
+mais executar comandos: o fencing falha e o cluster fica em split-brain na falha seguinte. Os
+snapshots da tabela abaixo são anteriores a essa mudança: depois de restaurar um deles, desligue de
+novo em cada VM:
+
+```bash
+ssh -t ubuntu@192.168.56.101 "sudo systemctl disable --now apt-daily.timer apt-daily-upgrade.timer"
+```
+
+Depois de atualizar o Java à mão, reinicie o agente.
+
 ## Desligar o cluster
 
 Desligue pelo botão ACPI, que encerra o agente e o PostgreSQL de forma limpa. Desligue o
@@ -141,4 +160,6 @@ O log de cada agente mostra a configuração ao iniciar: `Pré-votação: ligada
 | Painel mostra o PostgreSQL como "sem senha" ou "senha inválida" | Reinicie o `run.ps1` e informe a senha do `raft_monitor` |
 | `run.ps1` diz que a porta 8000 está em uso | Outra instância do painel está aberta. Feche-a |
 | Nó parece saudável, mas não fala com os outros | Partição esquecida: `sudo -n /usr/local/sbin/ha-partition heal` no nó |
+| Dois PRIMARY, e o log do agente repete `Incorrect Java version` e `Falha catastrófica ao tentar executar Fencing/Auto-Healing` | O Java foi atualizado com o agente em execução. Reinicie o agente desse nó: `sudo -n systemctl stop raft-ha-manager` e depois `start`. O self-healing recria o banco a partir do líder |
+| `Erro ao enviar AppendEntries` com `UNAVAILABLE: io exception` | O agente de destino está parado ou inacessível. É esperado enquanto ele reinicia. Se continuar, confira o serviço e as partições no nó de destino |
 | Ver o log de um agente | `ssh ubuntu@192.168.56.10N "journalctl -u raft-ha-manager -f"` |

@@ -40,6 +40,8 @@ de cluster estável antes de cada um.
 | 48–50 | 25 e 26/10 | ligados | Execuções manuais pelo painel |
 | 51–65 | 03/12 | ligados, **temporizadores pela metade** | 5 repetições de cada cenário. VMs restauradas do `limpo-v4` e mandatos zerados antes da rodada |
 | 66–80 | 03/12 | ligados, **temporizadores a um quarto** | 5 repetições de cada cenário. Mandatos zerados antes da rodada |
+| 81 | 21/12 | ligados, temporizadores a um quarto | Execução manual pelo painel. Failover normal, mas o node-2 voltou como PRIMARY e o fencing falhou (Java atualizado com o agente em execução): split-brain de cerca de 7 min, até reiniciar o agente. **Não usar** como exemplo de recuperação |
+| 82 | 21/12 | ligados, temporizadores pela metade | Execução manual pelo painel, com os agentes já reiniciados. Self-healing concluído |
 
 Temporizadores: o padrão é heartbeat 5 s, eleição 15–30 s, rpc 3 s e health check 3 s. O perfil
 "metade" usa 2,5 s, 7,5–15 s, 1,5 s e 1,5 s, e o "quarto" usa 1,25 s, 3,75–7,5 s, 0,75 s e
