@@ -1,0 +1,4 @@
+﻿"cenario","rep","alvo","lider_antes","lider_depois","mandato_antes","mandato_depois","eleicoes","pre_votos_negados","sem_mudanca"
+"arbitro-agente","1","node-3","node-2","node-2","19","19","0","0","True"
+"arbitro-agente","2","node-3","node-2","node-2","19","19","0","0","True"
+"arbitro-agente","3","node-3","node-2","node-2","19","19","0","0","True"
